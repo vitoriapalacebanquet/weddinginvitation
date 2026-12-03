@@ -77,6 +77,14 @@ body.opened .hero>*:nth-child(6){animation-delay:1.1s}
 .bub{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(212,176,98,.9);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(212,176,98,.25) 65%);pointer-events:none;animation:bub 1.8s ease-in forwards}
 @keyframes bub{to{transform:translateY(-190px) scale(1.2);opacity:0}}
 @media (max-width:600px){.hero{justify-content:flex-start;padding-top:40px;padding-bottom:72px;min-height:auto}#invitation{padding-top:72px}.ar{margin-bottom:72px}}
+#wishes{max-width:880px;margin:36px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;text-align:left}
+.wish{position:relative;max-width:260px;padding:16px 20px;background:var(--card);border:1px solid var(--gold);border-radius:24px 24px 24px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:bob 6s ease-in-out infinite}
+.wish:nth-child(even){border-radius:24px 24px 6px 24px;animation-duration:7.5s;animation-delay:-2s}
+.wish:nth-child(3n){animation-duration:8.5s;animation-delay:-4s}
+.wish p{margin:0;font-size:.95rem;color:var(--ink)}
+.wish b{display:block;margin-top:8px;font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;font-weight:600;color:var(--gold)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.wish{animation:none}}
 </style>
 </head>
 <body>
@@ -143,11 +151,12 @@ body.opened .hero>*:nth-child(6){animation-delay:1.1s}
 <section id="blessings">
   <div class="eyebrow">Your Blessings</div>
   <h2>Leave us a wish</h2>
-  <form id="wish-form">
-    <div><label for="w">Your message</label><textarea id="w" rows="3" placeholder="Write a few words…"></textarea></div>
+    <form id="wish-form">
+    <div><label for="wn">Your name</label><input id="wn" maxlength="40" required></div>
+    <div><label for="w">Your message</label><textarea id="w" rows="3" maxlength="300" placeholder="Write a few words…" required></textarea></div>
     <button type="submit">Post wish</button>
   </form>
-  <div id="wishes" style="max-width:420px;margin:20px auto 0;display:grid;gap:10px"></div>
+    <div id="wishes"></div>
 </section>
 
 <section id="contact">
