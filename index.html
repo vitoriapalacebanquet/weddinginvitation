@@ -162,7 +162,7 @@ body.opened .hero>*:nth-child(6){animation-delay:1.1s}
 
 <script>
 (function(){
-  var target=new Date('2026-12-19T21:00:00+05:00').getTime(),cd=document.getElementById('cd');
+  var target=new Date('2026-12-19T20:00:00+05:00').getTime(),cd=document.getElementById('cd');
   function tick(){
     var d=Math.max(0,target-Date.now()),p=[['Days',86400000],['Hours',3600000],['Minutes',60000],['Seconds',1000]],h='';
     p.forEach(function(x){var v=Math.floor(d/x[1]);d-=v*x[1];h+='<div class="card"><b>'+v+'</b><small>'+x[0]+'</small></div>';});
