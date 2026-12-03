@@ -234,14 +234,19 @@ body.opened .hero>*:nth-child(6){animation-delay:1.1s}
   });
   fill();
 
+    var SHEET_URL='https://script.google.com/macros/s/AKfycby1mGOnea9kA-a0RuK5ckyRzQ8UWJDK_Dwi0FHjR8sQcKLcLSoxUfBNa2ZJruVTzrE2mQ/exec';
+  function send(data){return fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});}
+  var wl=document.getElementById('wishes');
+  function addWish(m,top){var d=document.createElement('div');d.className='card';d.textContent=m;if(top)wl.prepend(d);else wl.appendChild(d);}
+  fetch(SHEET_URL).then(function(r){return r.json();}).then(function(rows){rows.forEach(function(r){addWish(r.message,false);});}).catch(function(){});
   document.getElementById('rsvp-form').addEventListener('submit',function(e){
-    e.preventDefault();this.style.display='none';document.getElementById('thanks').style.display='block';
+    e.preventDefault();var f=this;
+    send({type:'rsvp',name:document.getElementById('n').value,attending:document.getElementById('a').value,guests:document.getElementById('g').value}).then(function(){f.style.display='none';document.getElementById('thanks').style.display='block';}).catch(function(){alert('Sorry, something went wrong. Please try again.');});
   });
   document.getElementById('wish-form').addEventListener('submit',function(e){
-    e.preventDefault();var t=document.getElementById('w');
-    if(!t.value.trim())return;
-    var d=document.createElement('div');d.className='card';d.textContent=t.value;
-    document.getElementById('wishes').prepend(d);t.value='';
+    e.preventDefault();var t=document.getElementById('w'),m=t.value.trim();
+    if(!m)return;
+    send({type:'wish',message:m}).then(function(){addWish(m,true);t.value='';}).catch(function(){alert('Sorry, something went wrong. Please try again.');});
   });
 })();
 </script>
