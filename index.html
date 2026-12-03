@@ -134,7 +134,7 @@ body.opened .hero>*:nth-child(6){animation-delay:1.1s}
   <form id="rsvp-form">
     <div><label for="n">Your name</label><input id="n" required></div>
     <div><label for="a">Attending</label><select id="a"><option>Joyfully accepts</option><option>Regretfully declines</option></select></div>
-    <div><label for="g">Number of guests</label><select id="g"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+        <div><label for="g">Number of guests</label><select id="g"><option>1</option><option>2</option><option>3 &amp; more</option></select></div>
     <button type="submit">Send RSVP</button>
   </form>
   <div class="thanks" id="thanks">Thank you — we’ll see you there!</div>
@@ -239,14 +239,17 @@ body.opened .hero>*:nth-child(6){animation-delay:1.1s}
   var wl=document.getElementById('wishes');
   function addWish(m,top){var d=document.createElement('div');d.className='card';d.textContent=m;if(top)wl.prepend(d);else wl.appendChild(d);}
   fetch(SHEET_URL).then(function(r){return r.json();}).then(function(rows){rows.forEach(function(r){addWish(r.message,false);});}).catch(function(){});
-  document.getElementById('rsvp-form').addEventListener('submit',function(e){
+  document.  document.getElementById('rsvp-form').addEventListener('submit',function(e){
     e.preventDefault();var f=this;
-    send({type:'rsvp',name:document.getElementById('n').value,attending:document.getElementById('a').value,guests:document.getElementById('g').value}).then(function(){f.style.display='none';document.getElementById('thanks').style.display='block';}).catch(function(){alert('Sorry, something went wrong. Please try again.');});
+    if(f.dataset.sending)return;f.dataset.sending='1';
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
+    send({type:'rsvp',name:document.getElementById('n').value,attending:document.getElementById('a').value,guests:document.getElementById('g').value}).then(function(){f.style.display='none';document.getElementById('thanks').style.display='block';}).catch(function(){f.dataset.sending='';btn.disabled=false;btn.textContent='Send RSVP';alert('Sorry, something went wrong. Please try again.');});
   });
   document.getElementById('wish-form').addEventListener('submit',function(e){
-    e.preventDefault();var t=document.getElementById('w'),m=t.value.trim();
-    if(!m)return;
-    send({type:'wish',message:m}).then(function(){addWish(m,true);t.value='';}).catch(function(){alert('Sorry, something went wrong. Please try again.');});
+    e.preventDefault();var f=this,t=document.getElementById('w'),m=t.value.trim();
+    if(!m||f.dataset.sending)return;f.dataset.sending='1';
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Posting…';
+    send({type:'wish',message:m}).then(function(){addWish(m,true);t.value='';}).catch(function(){alert('Sorry, something went wrong. Please try again.');}).then(function(){f.dataset.sending='';btn.disabled=false;btn.textContent='Post wish';});
   });
 })();
 </script>
