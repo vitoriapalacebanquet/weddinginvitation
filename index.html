@@ -85,6 +85,12 @@ body.opened .hero>*:nth-child(6){animation-delay:1.1s}
 .wish b{display:block;margin-top:8px;font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;font-weight:600;color:var(--gold)}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.wish{animation:none}}
+    @media (max-width:600px){
+  #wishes{display:block;max-height:480px;overflow-y:auto;padding:10px 6px;-webkit-overflow-scrolling:touch}
+  .wish{width:fit-content;max-width:80%;margin:0 0 18px}
+  .wish:nth-child(odd){margin-right:auto}
+  .wish:nth-child(even){margin-left:auto}
+}
 </style>
 </head>
 <body>
